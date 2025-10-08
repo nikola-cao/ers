@@ -8,7 +8,10 @@
 import SwiftUI
 
 struct WaitingRoomView: View {
+    @Environment(MCManager.self) private var mcManager
+    
     var isHost: Bool
+    var joinCode: String?
     
     @State private var vm = ViewModel()
     @State private var isShowingSheet = false
@@ -51,6 +54,19 @@ struct WaitingRoomView: View {
                     }
                 }
             }
+            .onAppear() {
+                if isHost {
+                    mcManager.hostGame()
+                    vm.roomId = mcManager.getHostCode()!
+                } else {
+                    mcManager.joinGame(roomCode: joinCode ?? "")
+                    vm.roomId = mcManager.getHostCode()!
+                }
+                vm.playerCount = mcManager.connectedPeers.count + 1
+            }
+            .onDisappear() {
+                mcManager.leave()
+            }
         }
     }
     
@@ -83,4 +99,5 @@ struct WaitingRoomView: View {
 
 #Preview {
     WaitingRoomView(isHost: true)
+        .environment(MCManager())
 }

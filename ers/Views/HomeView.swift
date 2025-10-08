@@ -8,11 +8,14 @@
 import SwiftUI
 
 struct HomeView: View {
+    @State private var mcManager = MCManager()
+    
     var body: some View {
         NavigationStack {
             VStack {
                 NavigationLink("Host Game") {
                     WaitingRoomView(isHost: true)
+                        
                 }
                 .buttonStyle(.borderedProminent)
                 NavigationLink("Join Game") {
@@ -22,6 +25,7 @@ struct HomeView: View {
             }
             .navigationTitle("Home")
         }
+        .environment(mcManager)
     }
 }
 

@@ -11,7 +11,7 @@ import SwiftUI
 struct ersApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }

@@ -29,7 +29,7 @@ struct WaitingRoomView: View {
                         .font(.largeTitle)
                 }
                 VStack {
-                    Text("\(vm.playerCount)/5 players")
+                    Text("\(mcManager.connectedPeers.count+1)/5 players")
                     Button("Increment Player Count") {
                         vm.testIncreasePlayerCount()
                     }
@@ -60,9 +60,8 @@ struct WaitingRoomView: View {
                     vm.roomId = mcManager.getHostCode()!
                 } else {
                     mcManager.joinGame(roomCode: joinCode ?? "")
-                    vm.roomId = mcManager.getHostCode()!
+                    vm.roomId = joinCode ?? ""
                 }
-                vm.playerCount = mcManager.connectedPeers.count + 1
             }
             .onDisappear() {
                 mcManager.leave()

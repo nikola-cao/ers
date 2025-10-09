@@ -116,7 +116,6 @@ extension MCManager: MCNearbyServiceBrowserDelegate {
             browser.invitePeer(peerID, to: session, withContext: nil, timeout: 10)
             
             browser.stopBrowsingForPeers()
-            self.joinCode = nil
         } else {
             log.info("Peer \(peerID.displayName) has non-matching code [\(hostCode)]. Ignoring.")
         }

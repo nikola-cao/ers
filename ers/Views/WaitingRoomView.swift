@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct WaitingRoomView: View {
-    @State private var mcManager = MCManager()
+    @Environment(\.dismiss) private var dismiss
+    @Environment(MCManager.self) private var mcManager
     
     var isHost: Bool
     var joinCode: String?
@@ -61,7 +62,14 @@ struct WaitingRoomView: View {
                 }
             }
             .onDisappear() {
-                mcManager.leave()
+                Task {
+                    await mcManager.leave()
+                }
+            }
+            .onChange(of: mcManager.inGame, initial: false) {
+                if mcManager.inGame == false {
+                    dismiss()
+                }
             }
         }
     }

@@ -12,7 +12,7 @@ import os
 // manages all connected devices (peers) and allows sending/receiving messages
 @Observable class MCManager: NSObject {
     private let serviceType = "ers-game"
-    private let myPeerId = MCPeerID(displayName: UIDevice.current.name)
+    private let myPeerId = MCPeerID(displayName: UUID().uuidString)
     
     private var serviceAdvertiser: MCNearbyServiceAdvertiser?
     private let serviceBrowser: MCNearbyServiceBrowser

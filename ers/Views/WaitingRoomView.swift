@@ -30,9 +30,6 @@ struct WaitingRoomView: View {
                 }
                 VStack {
                     Text("\(mcManager.connectedPeers.count+1)/5 players")
-                    Button("Increment Player Count") {
-                        vm.testIncreasePlayerCount()
-                    }
                 }
                 if isHost {
                     NavigationLink(mcManager.connectedPeers.count+1 < 2 ? "Not Enough Players" : "Start Game") {

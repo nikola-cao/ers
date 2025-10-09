@@ -12,11 +12,6 @@ extension WaitingRoomView {
     class ViewModel {
         // placeholder values bc this class needs an initializer with MCSession
         var roomId: String = "ABCD"
-        var playerCount: Int = 1
         var playerId: [String]?
-        
-        func testIncreasePlayerCount() {
-            playerCount += 1
-        }
     }
 }

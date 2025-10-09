@@ -1,6 +1,6 @@
 #!/bin/bash
 # Path to your built .app bundle
-APP_PATH="/Users/nikolacao/Library/Developer/Xcode/DerivedData/ers-aqeyunvpkqyzgkdpeekdxmjctypu/Build/Products/Debug-iphonesimulator/ers.app"
+APP_PATH="/Users/patrickguo/Library/Developer/Xcode/DerivedData/ers-dnmzzvpvyorbnlcyktzdikhroooj/Build/Products/Debug-iphonesimulator/ers.app"
 # Your app’s bundle identifier
 BUNDLE_ID="com.nikola.ers-game"
 

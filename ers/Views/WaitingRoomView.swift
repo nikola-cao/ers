@@ -8,7 +8,10 @@
 import SwiftUI
 
 struct WaitingRoomView: View {
+    @State private var mcManager = MCManager()
+    
     var isHost: Bool
+    var joinCode: String?
     
     @State private var vm = ViewModel()
     @State private var isShowingSheet = false
@@ -26,16 +29,16 @@ struct WaitingRoomView: View {
                         .font(.largeTitle)
                 }
                 VStack {
-                    Text("\(vm.playerCount)/5 players")
+                    Text("\(mcManager.connectedPeers.count+1)/5 players")
                     Button("Increment Player Count") {
                         vm.testIncreasePlayerCount()
                     }
                 }
                 if isHost {
-                    NavigationLink(vm.playerCount < 2 ? "Not Enough Players" : "Start Game") {
+                    NavigationLink(mcManager.connectedPeers.count+1 < 2 ? "Not Enough Players" : "Start Game") {
                         GameView()
                     }
-                    .disabled(vm.playerCount < 2)
+                    .disabled(mcManager.connectedPeers.count + 1 < 2)
                     .buttonStyle(.borderedProminent)
                 }
             }
@@ -50,6 +53,18 @@ struct WaitingRoomView: View {
                         settingsSheet
                     }
                 }
+            }
+            .onAppear() {
+                if isHost {
+                    mcManager.hostGame()
+                    vm.roomId = mcManager.getHostCode() ?? "error getting code"
+                } else {
+                    mcManager.joinGame(roomCode: joinCode ?? "")
+                    vm.roomId = joinCode ?? "error getting code"
+                }
+            }
+            .onDisappear() {
+                mcManager.leave()
             }
         }
     }

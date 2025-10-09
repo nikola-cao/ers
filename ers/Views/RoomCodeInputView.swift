@@ -30,7 +30,7 @@ struct RoomCodeInputView: View {
                     .textFieldStyle(RoundedBorderTextFieldStyle())
                     .padding()
                 NavigationLink("Join") {
-                    WaitingRoomView(isHost: false)
+                    WaitingRoomView(isHost: false, joinCode: idInput)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(idInput.count != 4)

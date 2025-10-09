@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
+    @State private var mcManager = MCManager()
     
     var body: some View {
         NavigationStack {
@@ -23,6 +24,7 @@ struct HomeView: View {
             }
             .navigationTitle("Home")
         }
+        .environment(mcManager)
     }
 }
 
